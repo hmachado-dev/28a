@@ -19,7 +19,9 @@ const CIDADES = {                             // latitude, longitude
   'Tupã':          [-21.935, -50.514],
   'Itararé':       [-24.112, -49.332],
   'Guarujá':       [-23.993, -46.256],
-  'Itupeva':       [-23.153, -47.058]
+  'Itupeva':       [-23.153, -47.058],
+  'Arujá':         [-23.396, -46.321],
+  'Ribeirão Preto':[-21.178, -47.810]
 };
 
 /* Mesma projeção usada para gerar os polígonos. Reprojetar com
@@ -156,8 +158,12 @@ function montarFaixa(n){
   }
 }
 
+/* A esteira para com mouse, foco de teclado ou toque — não só com mouse. */
 faixaEl.addEventListener('mouseenter', () => pausada = true);
 faixaEl.addEventListener('mouseleave', () => pausada = false);
+faixaEl.addEventListener('focusin', () => pausada = true);
+faixaEl.addEventListener('focusout', () => pausada = false);
+faixaEl.addEventListener('touchstart', () => pausada = !pausada, { passive:true });
 
 function moverFaixa(ts){
   const dt = ultimoQuadro ? Math.min(.05, (ts - ultimoQuadro) / 1000) : 0;
@@ -239,6 +245,11 @@ addEventListener('scroll', () => {
   if (!mapaAgendado) { mapaAgendado = true; requestAnimationFrame(atualizarMapa); }
 }, { passive:true });
 addEventListener('resize', atualizarMapa, { passive:true });
+
+/* No papel, o mapa sai completo — não no ponto em que a rolagem parou.
+   Sem isso, um Ctrl+P na abertura imprimia o mapa apagado e "0 km". */
+addEventListener('beforeprint', () => pintarMapa(1));
+addEventListener('afterprint', atualizarMapa);
 
 /* Sem movimento: o mapa nasce no estado final, nada se perde. */
 if (calmo) pintarMapa(1); else atualizarMapa();

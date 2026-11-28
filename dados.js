@@ -274,7 +274,68 @@ const EVENTOS = [
     sede:"Capítulo União de Itapeva nº 429", cidade:"Itapeva", ra:28, conta:true,
     percurso:"Itapeva (evento local)", km:0, ordem:"DeMolay", fotos:[
       { arquivo:"Registro Fotográfico/2026-09-24 — Itapeva — União de Itapeva 429 — capa.jpg", capa:true }
-    ] }
+    ] },
+
+  // Fotos pendentes — o MCR envia no domingo (27/09).
+  { data:"2026-09-26", evento:"Grande Convocação da Macro K",
+    sede:null, cidade:"Sorocaba", ra:32, conta:true,
+    percurso:"Itapeva → Sorocaba → Itapeva", km:384, ordem:"DeMolay", fotos:[] },
+
+  // Participação cívica local — sem km, não acende região. Fotos pendentes.
+  { data:"2026-09-27", evento:"Desfile de Aniversário de Itapeva",
+    sede:null, cidade:"Itapeva", ra:28, conta:false,
+    percurso:"Itapeva (evento local)", km:0, ordem:"DeMolay", fotos:[] },
+
+  /* ── Outubro e novembro de 2026 — lançados em 28/11/2026.
+     Km de Arujá, Maringá e da viagem de 20–21/11 estimados por serviço
+     de rotas (OSRM), a conferir pelo MCR. Itararé e Capão Bonito
+     reaproveitam os valores exatos já informados; São Paulo (24/10)
+     tem 583 km informados pelo MCR. Fotos pendentes. */
+  { data:"2026-10-03", evento:"Iniciação, Iniciação ao Grau DeMolay e Instalação",
+    sede:"Capítulo Cavaleiros de Arujá", cidade:"Arujá", ra:9, conta:true,
+    percurso:"Itapeva → Arujá → Itapeva", km:649, ordem:"DeMolay", fotos:[] },
+
+  { data:"2026-10-10", evento:"Iniciação e Cerimônia das Flores",
+    sede:"Capítulo União de Itapeva nº 429", cidade:"Itapeva", ra:28, conta:true,
+    percurso:"Itapeva (evento local)", km:0, ordem:"DeMolay", fotos:[] },
+
+  { data:"2026-10-17", evento:"Apresentação da Ordem DeMolay e Cerimônia da Luz",
+    sede:"Capítulo Templários da Fronteira nº 1168", cidade:"Itararé", ra:28, conta:true,
+    percurso:"Itapeva → Itararé → Itapeva", km:134, ordem:"DeMolay", fotos:[] },
+
+  // RA da capital provisória (2ª): depende do bairro do capítulo.
+  { data:"2026-10-24", evento:"Iniciação à Ordem, Grau DeMolay e Instalação",
+    sede:"Capítulo Herói Mártir Jacques DeMolay", cidade:"São Paulo", ra:2, conta:true,
+    percurso:"Itapeva → São Paulo → Itapeva", km:583, ordem:"DeMolay", fotos:[] },
+
+  { data:"2026-10-25", evento:"Evento de Arrecadação de Fundos",
+    sede:"Bethel Flores de Lis nº 30", cidade:"Itapeva", ra:28, conta:false,
+    percurso:"Itapeva (evento local)", km:0, ordem:"Filhas de Jó", fotos:[] },
+
+  { data:"2026-10-31", rotulo:"31 de outubro a 1º de novembro", evento:"CEOD Paraná",
+    sede:null, cidade:"Maringá", uf:"PR", ra:null, conta:false,
+    percurso:"Itapeva → Maringá → Itapeva", km:950, ordem:"DeMolay", fotos:[] },
+
+  { data:"2026-11-07", evento:"Reunião Ritualística",
+    sede:"Capítulo União de Itapeva nº 429", cidade:"Itapeva", ra:28, conta:true,
+    percurso:"Itapeva (evento local)", km:0, ordem:"DeMolay", fotos:[] },
+
+  { data:"2026-11-14", evento:"Reunião Ritualística Regional da 28ª Região",
+    sede:"Capítulo Guardiões da Coroa nº 594", cidade:"Capão Bonito", ra:28, conta:true,
+    percurso:"Itapeva → Capão Bonito → Itapeva", km:142, ordem:"DeMolay", fotos:[] },
+
+  // Viagem contínua de 20 e 21/11. O km inclui a passagem por Sorocaba
+  // (Itapeva → Sorocaba → Ribeirão Preto → Mogi Mirim → Itapeva), que o
+  // MCR pediu para não aparecer no percurso exibido.
+  { data:"2026-11-20", evento:"Recepção das Filhas de Jó",
+    sede:"Bethel UD Estrela D'Oeste", cidade:"Ribeirão Preto", ra:5, conta:false,
+    percurso:"Itapeva → Ribeirão Preto → Mogi Mirim → Itapeva",
+    km:1029, viagem:"20 e 21 de novembro", ordem:"Filhas de Jó", fotos:[] },
+
+  { data:"2026-11-20", rotulo:"20 e 21 de novembro", evento:"II EPOC",
+    sede:null, cidade:"Mogi Mirim", ra:27, conta:true,
+    percurso:"Ribeirão Preto → Mogi Mirim → Itapeva", km:0, viagem:"20 e 21 de novembro",
+    ordem:"DeMolay", fotos:[] }
 ];
 
 /* Agrupamento oficial: 9 macrorregiões, 29 Regiões Administrativas.

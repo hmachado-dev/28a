@@ -68,10 +68,10 @@ function montarMes(secao){
   secao.innerHTML =
     '<header class="capa-mes">' +
       '<div>' +
-        '<p class="nome-mes">' + nomeMes + ' de ' + ano + '</p>' +
+        '<h2 class="nome-mes">' + nomeMes + ' de ' + ano + '</h2>' +
         '<p class="saldo-mes"><b>' + nf.format(kmMes) + ' km</b> em ' +
           doMes.length + (doMes.length > 1 ? ' eventos' : ' evento') +
-          ', ' + porDia.size + (porDia.size > 1 ? ' dias' : ' dia') + ' de estrada</p>' +
+          ', ' + porDia.size + (porDia.size > 1 ? ' dias' : ' dia') + ' de atividade</p>' +
       '</div>' +
     '</header>' +
     '<ol class="dias">' + dias + '</ol>';

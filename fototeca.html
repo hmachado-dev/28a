@@ -7,9 +7,9 @@
 <meta name="description" content="O mural fotográfico da gestão 2026/2027 do Mestre Conselheiro Regional da 28ª Região Administrativa do Estado de São Paulo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2026-09-25f">
-<link rel="stylesheet" href="estilo-v2.css?v=2026-09-25f">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2026-11-28b">
+<link rel="stylesheet" href="estilo-v2.css?v=2026-11-28b">
 </head>
 <body>
 
@@ -21,8 +21,8 @@
   <section class="capitulo" id="rodape" data-rodape></section>
 </main>
 
-<script src="dados.js?v=2026-09-25f"></script>
-<script src="comum.js?v=2026-09-25f"></script>
+<script src="dados.js?v=2026-11-28b"></script>
+<script src="comum.js?v=2026-11-28b"></script>
 <script>
 montarMoldura('fototeca');
 
@@ -42,7 +42,11 @@ const filtroRa = params.get('ra') ? Number(params.get('ra')) : null;
 const filtrados = comFoto.filter(e =>
   (!filtroEvento || chaveEvento(e) === filtroEvento) &&
   (!filtroRa || e.ra === filtroRa));
-const filtrando = !!(filtroEvento || filtroRa) && filtrados.length > 0;
+const pediuFiltro = !!(filtroEvento || filtroRa);
+const filtrando = pediuFiltro && filtrados.length > 0;
+// Link com filtro que não encontra nada (evento sem foto, endereço
+// antigo): avisar, em vez de mostrar o mural inteiro sem explicação.
+const filtroVazio = pediuFiltro && !filtrando;
 const base = filtrando ? filtrados : comFoto;
 
 const pecas = [];
@@ -67,14 +71,19 @@ if (filtrando && filtroEvento){
 }
 document.getElementById('fototeca').insertAdjacentHTML('afterbegin',
   abreCapitulo('fototeca', subtitulo) +
-  (filtrando ? '<a class="voltar" href="fototeca.html">← Ver toda a fototeca</a>' : ''));
+  (filtrando ? '<a class="voltar" href="fototeca.html">← Ver toda a fototeca</a>' : '') +
+  (filtroVazio ? '<p class="nota filtro-vazio">As fotografias desta visita ainda não entraram no mural. ' +
+    'Abaixo, o mural completo da gestão.</p>' : ''));
 
 function peca(p){
   const e = p.e, f = p.f;
   return '<li class="peca' + (f.capa ? ' capa' : '') + '" data-peca>' +
     '<figure class="revelacao">' +
-      '<img src="' + escapar(f.arquivo) + '" alt="' +
-        escapar(f.legenda || e.evento) + '" loading="lazy" decoding="async">' +
+      // A legenda já diz o que é a foto; alt vazio evita ler o nome duas vezes.
+      '<a class="abrir-foto" href="' + escapar(f.arquivo) + '" target="_blank" rel="noopener" ' +
+        'aria-label="Abrir foto em tamanho real">' +
+        '<img src="' + escapar(mini(f.arquivo)) + '" alt="" loading="lazy" decoding="async">' +
+      '</a>' +
       '<figcaption class="legenda-peca">' +
         '<span class="p-data">' + escapar(e.rotulo || porExtenso(e.data)) + '</span>' +
         '<span class="p-evento">' + escapar(f.legenda || e.evento) + '</span>' +
@@ -90,9 +99,7 @@ function peca(p){
 function pendentes(lista){
   if (!lista.length) return '';
   return '<section class="aguardando">' +
-    '<h2>' + lista.length +
-      (lista.length > 1 ? ' cerimônias aguardando registro' : ' cerimônia aguardando registro') +
-    '</h2><ul>' + lista.map(e =>
+    '<h2>Em breve no mural</h2><ul>' + lista.map(e =>
       '<li><b>' + escapar(e.rotulo || porExtenso(e.data)) + '</b>' +
         escapar(e.evento) +
         (e.sede ? ' · ' + escapar(e.sede) : '') + ' · ' +

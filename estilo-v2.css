@@ -196,3 +196,184 @@ body::before{
   .ult .dt{left:7px; top:7px; padding:3px 7px; font-size:8.5px;}
 }
 @media print{ .mosaico, .ultimas, .km-quadro{box-shadow:none;} .mosaico{display:none;} .titulo-capitulo::before{display:none;} }
+
+/* ============================================================
+   v2.1 — revisão de 28/09/2026: celular, legibilidade, acessibilidade.
+   ============================================================ */
+
+/* Atalho "pular para o conteúdo": invisível até receber foco. */
+.pular{position:absolute; left:12px; top:-60px; z-index:100; padding:12px 18px;
+  background:var(--dourado); color:#0E2E22; font:700 14px var(--corpo); border-radius:6px;
+  text-decoration:none; transition:top .2s;}
+.pular:focus{top:12px;}
+main:focus{outline:none;}
+/* Foco sempre visível sobre o verde. */
+:focus-visible{outline:2px solid #E6C97A; outline-offset:3px;}
+
+/* Títulos que viraram h2 por semântica mantêm o visual de antes. */
+h2.rotulo{font-weight:400;}
+h2.titulo-capitulo{font-size:clamp(30px,5.2vw,62px);}
+
+/* Contraste (WCAG AA): nada de texto abaixo de ~4,5:1. */
+:root{--tinta-fraca:rgba(217,194,142,.8);}
+.desca{opacity:.8;}
+.macro .estado{opacity:.8;}
+.macro .abrir{opacity:1;}
+.v-meta{opacity:.85;}
+.aguardando li{opacity:.85;}
+.legenda-peca .p-data{color:#7A5A17;}
+.legenda-peca .p-cidade{opacity:1;}
+.mapa-svg .ra{stroke:rgba(217,194,142,.45);}
+.legenda .l-fria{outline-color:rgba(217,194,142,.45);}
+
+/* Letra mínima de 11px nos rótulos em versalete. */
+.legenda-peca .p-data, .legenda-peca .p-sede, .v-naoconta, .macro .estado,
+.macro .abrir, .aguardando li b, .desca{font-size:11px; letter-spacing:.14em;}
+.pilula, .mais-fotos, .voltar{font-size:11px;}
+
+/* Alvos de toque de 44px. */
+.gaveta-btn{padding:12px; margin-right:-12px;}
+.voltar{display:inline-flex; align-items:center; min-height:44px; opacity:.9;}
+.mais-fotos{min-height:44px;}
+.pilula{min-height:44px;}
+.pilula[aria-pressed="true"]{background:var(--dourado); border-color:var(--dourado); color:var(--verde-profundo);}
+
+/* Fototeca: a foto abre em tamanho real. */
+.abrir-foto{display:block;}
+.filtro-vazio{margin-top:0;}
+.aviso-naoconta{color:#E6C97A;}
+
+/* Últimas visitas: foto como <img> (miniatura, lazy) e, sem foto, a data como capa. */
+.ult .ft img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+.ult .ft.sem{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  background:linear-gradient(160deg, var(--vinho-emblema) 0%, #4A0D0F 100%); text-align:center; padding:10px;}
+.ult .sem-dia{font:900 clamp(40px,6vw,64px)/1 var(--corpo); color:#fff; display:block; margin:0;
+  background:var(--ouro-grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.ult .sem-mes{font:800 11px var(--corpo); letter-spacing:.24em; text-transform:uppercase; color:#F4E3A8; display:block; margin:0; opacity:1;}
+.ult .sem-cidade{font:600 12px var(--corpo); color:rgba(255,255,255,.8); display:block; margin-top:6px; opacity:1;}
+
+/* Fim de página: próximo capítulo. */
+.proximo{max-width:var(--largura, 1100px); margin:0 auto; padding:clamp(30px,6vh,70px) var(--margem, 24px) clamp(50px,8vh,90px);}
+.proximo-cartao{opacity:1; transform:none; display:grid; position:relative; padding:24px 56px 24px 24px; text-decoration:none; color:inherit;}
+.proximo-cartao .cartao-num{letter-spacing:.3em; text-transform:uppercase; font-size:11px; color:var(--dourado);}
+.proximo-cartao .cartao-titulo{margin-top:6px; font-family:var(--corpo); text-transform:uppercase; letter-spacing:.02em;}
+.proximo-cartao .cartao-resumo{margin-top:6px;}
+.proximo-cartao .cartao-seta{position:absolute; right:22px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--dourado);}
+.voltar-inicio{display:inline-flex; align-items:center; min-height:44px; margin-top:12px;
+  font:700 12px var(--corpo); letter-spacing:.2em; text-transform:uppercase; color:var(--champanhe); text-decoration:none;}
+.voltar-inicio:hover{color:var(--dourado);}
+
+@media (max-width:820px){
+  /* O menu fechado sai também da ordem do teclado. */
+  .capitulos{visibility:hidden; transition:transform .6s var(--lento), visibility 0s linear .6s;}
+  .capitulos.aberta{visibility:visible; transition:transform .6s var(--lento);}
+  .capitulos a{font-size:12px;}
+
+  /* Abertura: a estrada é a protagonista — emblema menor, número maior. */
+  #abertura .emblema-capa{width:clamp(96px,14vh,130px);}
+  .titulo-capa .sc{font-size:44px;}
+  .titulo-capa .gd{font-size:clamp(48px,15vw,64px);}
+  #abertura .gabinete{margin-top:14px; letter-spacing:.18em; font-size:11px; line-height:1.8;}
+  #abertura .gabinete b{display:block;}
+  #abertura .gabinete b::before{content:none;}
+  .km-quadro{margin-top:20px; padding:14px 22px 12px; width:min(100%, 340px);}
+  #abertura .numeral{font-size:clamp(76px,23vw,100px); line-height:1;}
+  #abertura .unidade{letter-spacing:.24em; font-size:11px;}
+  #abertura .epigrafe{margin-top:20px;}
+  /* Mosaico: 12 miniaturas bastam atrás da abertura no celular. */
+  #abertura > .mosaico{grid-template-columns:repeat(4,1fr);}
+  .mosaico img:nth-child(n+13){display:none;}
+
+  /* Cartões de evento: o grid de 44px + emblema da v2 espremia texto e foto
+     a ~200px. No celular, bloco corrido e foto na largura toda. */
+  .evento{display:block;}
+  .evento .selo{display:none;}
+  .evento h3{font-size:18px; line-height:1.3;}
+
+  .hud .km-rot, .marco .quando{font-size:10px; letter-spacing:.14em;}
+}
+/* Números: 2×2 também no celular — um painel, não quatro cartões altos. */
+@media (max-width:520px){
+  .painel{grid-template-columns:repeat(2,1fr); gap:10px;}
+  .indicador{padding:18px 14px 16px;}
+  .indicador .ico{width:26px; height:26px; margin-bottom:10px;}
+  .indicador .valor{font-size:40px;}
+  .indicador .rotulo-i{font-size:10.5px; letter-spacing:.12em;}
+}
+@media (prefers-reduced-motion:reduce){ .capitulos, .pular{transition:none;} }
+@media print{ .pular, .proximo{display:none !important;} }
+
+/* ============================================================
+   v2.2 — refinamento de movimento (28/09/2026).
+   Para voltar ao movimento anterior, basta apagar este bloco
+   (cópia integral em _versões anteriores/Site v2.1 ...).
+   ============================================================ */
+:root{
+  --lento:cubic-bezier(0.23, 1, 0.32, 1);          /* ease-out forte: move na hora, assenta devagar */
+  --gaveta:cubic-bezier(0.32, 0.72, 0, 1);         /* curva de gaveta estilo iOS */
+}
+
+/* Entradas na rolagem: mais curtas e mais próximas — chegam antes de o leitor passar. */
+.indicador, .dia, .macro, .cartao-nav{transform:translateY(12px);}
+.indicador, .dia{transition:opacity 600ms var(--lento), transform 600ms var(--lento);}
+.macro, .cartao-nav{transition:opacity 600ms var(--lento), transform 600ms var(--lento), background-color 200ms ease;}
+.indicador.visivel, .dia.visivel, .macro.visivel, .cartao-nav.visivel, .proximo-cartao{transform:none;}
+.peca{transform:translateY(12px) rotate(0deg);}
+
+/* Filtro de meses: sem "all", resposta imediata. */
+.pilula{transition:background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease-out;}
+
+/* Hover é retorno, não espetáculo: 300ms. */
+.evento, .regiao-cartao{transition:background-color 200ms ease;}
+.evento .fotos img, .visita .fotos img{transition:transform 300ms var(--lento);}
+.revelacao{transition:transform 300ms var(--lento), box-shadow 300ms var(--lento);}
+.revelacao img{transition:transform 300ms var(--lento);}
+.ult{transition:transform 300ms var(--lento);}
+.regiao-cartao .cartao-seta, .cartao-nav .cartao-seta{transition:transform 300ms var(--lento);}
+.capitulos a{transition:opacity 200ms ease, color 200ms ease;}
+.capitulos a::after{transition:left 300ms var(--lento), right 300ms var(--lento);}
+
+/* Celular sem mouse: nada de hover "grudado" depois do toque. */
+@media (hover:none), (pointer:coarse){
+  .ult:hover{transform:none;}
+  .evento .fotos img:hover, .visita .fotos img:hover, .peca:hover .revelacao img{transform:none;}
+  .peca:hover .revelacao{box-shadow:0 14px 34px rgba(0,0,0,.34);}
+  .peca.visivel:nth-child(4n+1):hover{transform:rotate(-1.6deg);}
+  .peca.visivel:nth-child(4n+2):hover{transform:rotate(1.1deg);}
+  .peca.visivel:nth-child(4n+3):hover{transform:rotate(-.7deg);}
+  .peca.visivel:nth-child(4n+4):hover{transform:rotate(1.9deg);}
+  .regiao-cartao:hover .cartao-seta, .cartao-nav:hover .cartao-seta{transform:none;}
+}
+@media (max-width:820px) and (hover:none){
+  .peca.visivel:nth-child(n):hover{transform:none;}   /* no celular o mural já fica reto */
+}
+
+/* Toque: o site responde ao dedo (scale .97, 160ms). */
+.ult > a, .cartao-nav, .pilula, .mais-fotos, .gaveta-btn, .regiao-cartao,
+button.macro, .abrir-foto, .voltar-inicio, .voltar{
+  -webkit-tap-highlight-color:transparent;
+}
+.ult:active, .cartao-nav.visivel:active, .proximo-cartao:active, .pilula:active,
+.mais-fotos:active, .gaveta-btn:active, .regiao-cartao:active, button.macro.visivel:active,
+.abrir-foto:active, .voltar-inicio:active, .voltar:active{
+  transform:scale(0.97); transition:transform 160ms ease-out;
+}
+.mais-fotos, .gaveta-btn, .abrir-foto, .voltar-inicio, .voltar, .proximo-cartao{transition:transform 160ms ease-out, color 200ms ease, border-color 200ms ease;}
+.abrir-foto, .voltar-inicio, .voltar{display:inline-flex;}
+.abrir-foto{display:block;}
+
+/* Seta "role para acompanhar": três respiros e para — dica, não distração. */
+.desca em{animation-iteration-count:3;}
+
+/* Gaveta do celular: abre em 300ms com curva de gaveta, fecha mais rápido (200ms). */
+@media (max-width:820px){
+  .capitulos{transition:transform 200ms var(--lento), visibility 0s linear 200ms;}
+  .capitulos.aberta{transition:transform 300ms var(--gaveta);}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ult:active, .cartao-nav.visivel:active, .proximo-cartao:active, .pilula:active,
+  .mais-fotos:active, .gaveta-btn:active, .regiao-cartao:active, button.macro.visivel:active,
+  .abrir-foto:active, .voltar-inicio:active, .voltar:active{transform:none;}
+  .capitulos, .capitulos.aberta{transition:none;}
+}

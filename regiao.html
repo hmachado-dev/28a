@@ -7,9 +7,9 @@
 <meta name="description" content="Visitas oficiais e registro fotográfico do Mestre Conselheiro Regional da 28ª Região Administrativa em cada Região Administrativa do Estado de São Paulo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2026-09-25f">
-<link rel="stylesheet" href="estilo-v2.css?v=2026-09-25f">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2026-11-28b">
+<link rel="stylesheet" href="estilo-v2.css?v=2026-11-28b">
 </head>
 <body>
 
@@ -22,8 +22,8 @@
   <section class="capitulo" id="rodape" data-rodape></section>
 </main>
 
-<script src="dados.js?v=2026-09-25f"></script>
-<script src="comum.js?v=2026-09-25f"></script>
+<script src="dados.js?v=2026-11-28b"></script>
+<script src="comum.js?v=2026-11-28b"></script>
 <script>
 montarMoldura('territorio');
 
@@ -62,7 +62,8 @@ if (!ra || !visitas.length){
 
   const resumo = [
     { valor: visitas.length, rotulo: visitas.length > 1 ? 'visitas' : 'visita' },
-    { valor: sedes.length,   rotulo: sedes.length > 1 ? 'sedes distintas' : 'sede' },
+    // Região só com eventos sem sede (congresso): o indicador sai, em vez de "0 sede".
+    sedes.length ? { valor: sedes.length, rotulo: sedes.length > 1 ? 'sedes distintas' : 'sede' } : null,
     { valor: cidades.length, rotulo: cidades.length > 1 ? 'cidades' : 'cidade' },
     // Região alcançada no meio de uma viagem contínua: o km foi lançado
     // no primeiro dia, em outra região. "0 km" leria como se não houvesse
@@ -71,7 +72,7 @@ if (!ra || !visitas.length){
       ? { valor: '—', rotulo: 'km na viagem de ' + escapar(visitas.find(e => e.viagem).viagem) }
       : { valor: nf.format(km) + ' <span style="opacity:.55">km</span>',
           rotulo: 'em deslocamentos' }
-  ];
+  ].filter(Boolean);
 
   const lista = visitas.map(e => {
     const fotos = blocoFotos(e);
@@ -91,6 +92,11 @@ if (!ra || !visitas.length){
     '<p class="capitulo-num">03 &nbsp;·&nbsp; ' + (propria ? 'A própria região' : 'Macrorregião ' + macro) + '</p>' +
     '<h1 class="titulo-capitulo">' + ra + 'ª Região Administrativa</h1>' +
     '<p class="nota">' + escapar(cidades.join(' · ')) + '</p>' +
+    // Região só com visitas que não contam (institucional, outra Ordem):
+    // a página existe, mas diz com clareza que ela fica fora do total.
+    (DIAG.regioesVisitadas.includes(ra) ? '' :
+      '<p class="nota aviso-naoconta">Esta região não entra na contagem de Regiões Administrativas ' +
+      'visitadas: as presenças aqui foram institucionais ou em evento de outra Ordem.</p>') +
     (comFoto ? '<p class="nota"><a class="ligacao" href="fototeca.html?ra=' + ra +
       '">Ver as fotos desta região →</a></p>' : '') +
     '<div class="painel" data-painel-regiao>' +

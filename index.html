@@ -7,9 +7,9 @@
 <meta name="description" content="Relatório de visitas do Mestre Conselheiro Regional da 28ª Região Administrativa do Estado de São Paulo — Ordem DeMolay, gestão 2026/2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2026-09-25f">
-<link rel="stylesheet" href="estilo-v2.css?v=2026-09-25f">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2026-11-28b">
+<link rel="stylesheet" href="estilo-v2.css?v=2026-11-28b">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     <span class="selo-fino" data-ornamento aria-hidden="true"></span>
 
     <div class="km-quadro">
-      <p class="numeral" data-contador aria-label="quilômetros percorridos">0</p>
+      <p class="numeral" data-contador>0</p>
       <p class="unidade">quilômetros percorridos</p>
     </div>
 
@@ -56,7 +56,7 @@
         <svg class="mapa-svg" data-mapa role="img"
              aria-label="Mapa das Regiões Administrativas do Estado de São Paulo, com as regiões visitadas destacadas."></svg>
         <div class="hud">
-          <p class="rotulo">03 · O Território</p>
+          <h2 class="rotulo">03 · O Território</h2>
           <b class="km" data-km-mapa>0</b>
           <span class="km-rot">quilômetros percorridos</span>
           <p class="marco" data-marco></p>
@@ -79,7 +79,7 @@
   </section>
 
   <section class="capitulo" id="paginas">
-    <p class="rotulo">Os capítulos</p>
+    <h2 class="rotulo">Os capítulos</h2>
     <ul class="cartoes-nav" data-cartoes></ul>
   </section>
 
@@ -124,6 +124,23 @@
         <tr><td>29/08/2026</td><td>Itapeva → Itararé → Itapeva</td><td>134 km (reaproveitado do trajeto de 08/08/2026)</td></tr>
         <tr><td>07/09/2026</td><td>Itapeva → São Paulo → Itapeva</td><td>480 km</td></tr>
         <tr><td>18 a 20/09/2026</td><td>Itapeva → São Paulo → Guarujá → Itupeva → Itapeva (viagem contínua)</td><td>981 km</td></tr>
+        <tr><td>17/10/2026</td><td>Itapeva → Itararé → Itapeva</td><td>134 km (reaproveitado do trajeto de 08/08/2026)</td></tr>
+        <tr><td>24/10/2026</td><td>Itapeva → São Paulo → Itapeva</td><td>583 km</td></tr>
+        <tr><td>14/11/2026</td><td>Itapeva → Capão Bonito → Itapeva</td><td>142 km (reaproveitado do trajeto de 11/07/2026)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Estimativas por serviço de rotas, a conferir pelo MCR</h3>
+    <p>Trajetos novos ainda sem km informado foram estimados em 28/11/2026 pela rota
+    rodoviária mais curta do serviço OSRM (OpenStreetMap). Em trajetos já conhecidos
+    o serviço ficou um pouco abaixo do km real, então os valores tendem a ser
+    conservadores.</p>
+    <table>
+      <thead><tr><th>Data</th><th>Trajeto</th><th>Km estimado</th></tr></thead>
+      <tbody>
+        <tr><td>03/10/2026</td><td>Itapeva → Arujá → Itapeva</td><td>649 km</td></tr>
+        <tr><td>31/10 a 01/11/2026</td><td>Itapeva → Maringá → Itapeva</td><td>950 km</td></tr>
+        <tr><td>20 e 21/11/2026</td><td>Itapeva → Sorocaba → Ribeirão Preto → Mogi Mirim → Itapeva (viagem contínua)</td><td>1.029 km</td></tr>
       </tbody>
     </table>
 
@@ -191,25 +208,29 @@
     <p>Viagem contínua de vários dias, passando por cidades diferentes, tem o km
     total lançado no <b>primeiro dia</b>; os dias seguintes aparecem como "mesma
     viagem", sem quilometragem própria. É o caso de 18 a 20/09/2026 (São Paulo,
-    Guarujá e Itupeva, 981 km).</p>
+    Guarujá e Itupeva, 981 km) e de 20 e 21/11/2026 (Ribeirão Preto e Mogi Mirim,
+    1.029 km).</p>
 
     <h3>Regiões Administrativas visitadas</h3>
     <table>
       <thead><tr><th>Região</th><th>Cidades com evento DeMolay</th><th>Evento</th><th>Datas</th></tr></thead>
       <tbody>
         <tr><td>1ª</td><td>Guarujá</td><td>Reinstalação do Capítulo Guarujá nº 1125</td><td>19/09/2026</td></tr>
+        <tr><td>2ª (a confirmar)</td><td>São Paulo</td><td>Iniciação à Ordem, Grau DeMolay e Instalação — Capítulo Herói Mártir Jacques DeMolay</td><td>24/10/2026</td></tr>
         <tr><td>3ª</td><td>Campinas · Itupeva</td><td>Cerimônia de Cavaleiro Ex-Templário e Convocação; Fundação do Capítulo Luzes de Itupeva nº 1280</td><td>15/08 e 20/09/2026</td></tr>
+        <tr><td>9ª</td><td>Arujá</td><td>Iniciação, Iniciação ao Grau DeMolay e Instalação — Capítulo Cavaleiros de Arujá</td><td>03/10/2026</td></tr>
         <tr><td>17ª</td><td>Tupã</td><td>Instalação dos Oficiais e Investidura à Legião de Honra</td><td>07/08/2026</td></tr>
-        <tr><td>27ª</td><td>Mogi Mirim</td><td>45º CONAMESCO</td><td>24 a 26/07/2026</td></tr>
-        <tr><td><b>28ª</b> (própria)</td><td>Itapeva · Capão Bonito · Itapetininga · Itararé</td><td>Instalações de Oficiais, Iniciação, Investidura à Legião de Honra, Cerimônia de Investidura, Cerimônia de Setembro Amarelo, Cerimônia de Admissão, Reunião Ritualística e Cerimônia da Luz e Apresentação da Ordem DeMolay</td><td>09/07, 11/07, 08/08, 16/08, 29/08, 05/09, 12/09 e 24/09/2026</td></tr>
-        <tr><td>32ª</td><td>Sorocaba · Itu</td><td>Instalações de Oficiais</td><td>01/08 e 02/08/2026</td></tr>
+        <tr><td>27ª</td><td>Mogi Mirim</td><td>45º CONAMESCO; II EPOC</td><td>24 a 26/07 e 20 e 21/11/2026</td></tr>
+        <tr><td><b>28ª</b> (própria)</td><td>Itapeva · Capão Bonito · Itapetininga · Itararé</td><td>Instalações de Oficiais, Iniciação, Investidura à Legião de Honra, Cerimônia de Investidura, Cerimônia de Setembro Amarelo, Cerimônia de Admissão, Reunião Ritualística, Cerimônia da Luz e Apresentação da Ordem DeMolay, Cerimônia das Flores e Reunião Ritualística Regional</td><td>09/07, 11/07, 08/08, 16/08, 29/08, 05/09, 12/09, 24/09, 10/10, 17/10, 07/11 e 14/11/2026</td></tr>
+        <tr><td>32ª</td><td>Sorocaba · Itu</td><td>Instalações de Oficiais e Grande Convocação da Macro K</td><td>01/08, 02/08 e 26/09/2026</td></tr>
         <tr><td>36ª</td><td>Ilha Solteira</td><td>Investidura do Grau Chevalier</td><td>18/07/2026</td></tr>
         <tr><td><i>Fora de SP — evento nacional</i></td><td>Campo Grande/MS</td><td>CNOD — Congresso Nacional da Ordem DeMolay</td><td>21 a 23/08/2026</td></tr>
+        <tr><td><i>Fora de SP — evento estadual do Paraná</i></td><td>Maringá/PR</td><td>CEOD Paraná</td><td>31/10 a 01/11/2026</td></tr>
       </tbody>
     </table>
-    <p>São <b>sete</b> Regiões Administrativas visitadas dentro de São Paulo,
-    incluída a 28ª, própria. O CNOD é evento oficial da Ordem DeMolay, mas fica
-    fora desse total por não pertencer à divisão administrativa do GCESP — daí a
+    <p>São <b>nove</b> Regiões Administrativas visitadas dentro de São Paulo,
+    incluída a 28ª, própria. O CNOD e o CEOD Paraná são eventos oficiais da Ordem
+    DeMolay, mas ficam fora desse total por não pertencer à divisão administrativa do GCESP — daí a
     última linha, registrada à parte.</p>
 
     <h3>Visitas que não contam para o total de regiões</h3>
@@ -220,6 +241,8 @@
         <tr><td>Araraquara</td><td>14ª</td><td>Cidade de passagem na rota, sem evento</td><td>18 e 19/07/2026</td></tr>
         <tr><td>São Paulo</td><td>2ª</td><td>Visita institucional à sede do Grande Conselho Estadual</td><td>03/08 e 18/09/2026</td></tr>
         <tr><td>São Paulo (Sambódromo do Anhembi)</td><td>2ª</td><td>Desfile cívico da Independência do Brasil — participação institucional, sem vínculo com capítulo, Priorado ou Castelo</td><td>07/09/2026</td></tr>
+        <tr><td>Ribeirão Preto</td><td>5ª</td><td>Evento da Ordem das Filhas de Jó (Recepção — Bethel UD Estrela D'Oeste), não da Ordem DeMolay</td><td>20/11/2026</td></tr>
+        <tr><td>Sorocaba</td><td>32ª</td><td>Cidade de passagem na rota, sem evento</td><td>20/11/2026</td></tr>
       </tbody>
     </table>
 
@@ -228,6 +251,8 @@
       <thead><tr><th>Item</th><th>Onde afeta</th></tr></thead>
       <tbody>
         <tr><td>Distância Itapeva ↔ Mogi Mirim (346 km)</td><td>45º CONAMESCO, 24 a 26/07/2026</td></tr>
+        <tr><td>Km estimados de Arujá (649), Maringá (950) e da viagem de 20 e 21/11 (1.029)</td><td>Outubro e novembro de 2026</td></tr>
+        <tr><td>Número dos Capítulos Cavaleiros de Arujá e Herói Mártir Jacques DeMolay; Região do segundo, na capital</td><td>03/10 e 24/10/2026</td></tr>
       </tbody>
     </table>
 
@@ -240,10 +265,8 @@
 
 </main>
 
-<script src="cartografia.js?v=2026-09-25f"></script>
-<script src="assinatura.js?v=2026-09-25f"></script>
-<script src="dados.js?v=2026-09-25f"></script>
-<script src="comum.js?v=2026-09-25f"></script>
+<script src="dados.js?v=2026-11-28b"></script>
+<script src="comum.js?v=2026-11-28b"></script>
 <script>
 montarMoldura('inicio');
 
@@ -258,7 +281,7 @@ const secNumeros = document.getElementById('numeros');
 secNumeros.insertAdjacentHTML('afterbegin',
   abreCapitulo('numeros',
     'O que um mandato deixa registrado antes de qualquer palavra: ' +
-    'as visitas feitas, as cidades alcançadas, o território percorrido.'));
+    'as visitas feitas, as cidades alcançadas, o território percorrido.', 'h2'));
 
 /* Quatro indicadores, do mais concreto ao mais amplo: o que se fez,
    onde, e até onde isso chegou no mapa. "Dias de atividade" e "sedes
@@ -303,28 +326,35 @@ document.querySelector('[data-cartoes]').innerHTML = NAVEGACAO
       '<span class="cartao-seta">→</span>' +
     '</a></li>').join('');
 
-/* v2 — mosaico de capas atrás da abertura e as quatro últimas visitas. */
+/* v2 — mosaico de capas atrás da abertura e as quatro últimas visitas.
+   Miniaturas, não originais: o mosaico aparece a 16% de opacidade e
+   carregava 2,5 MB de fotos inteiras antes de qualquer coisa. */
 const comFoto = EVENTOS.filter(e => e.fotos && e.fotos.length);
-const capaDe = e => (e.fotos.find(f => f.capa) || e.fotos[0]).arquivo;
+const capaDe = e => mini((e.fotos.find(f => f.capa) || e.fotos[0]).arquivo);
 document.querySelector('[data-mosaico]').innerHTML = comFoto.slice(-18)
-  .map(e => '<img src="' + escapar(capaDe(e)) + '" alt="" loading="lazy">').join('');
+  .map(e => '<img src="' + escapar(capaDe(e)) + '" alt="" loading="lazy" decoding="async" fetchpriority="low">').join('');
 
 const ultimas = [...EVENTOS].sort((a, b) => b.data.localeCompare(a.data)).slice(0, 4);
 const MESES_CURTOS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 document.querySelector('[data-ultimas]').innerHTML =
   '<h2>Últimas visitas</h2><ul>' + ultimas.map(e => {
     const [, m, d] = e.data.split('-');
+    /* Sem foto ainda: a data vira a capa — nunca um emblema apagado,
+       que fazia metade da vitrine parecer inacabada. */
     const ft = (e.fotos && e.fotos.length)
-      ? '<div class="ft" style="background-image:url(&quot;' + escapar(capaDe(e)) + '&quot;)">'
-      : '<div class="ft sem">' + SELO;
-    return '<li class="ult"><a href="timeline.html" style="text-decoration:none;color:inherit">' + ft +
-             '<span class="dt">' + Number(d) + ' ' + MESES_CURTOS[Number(m) - 1] + '</span></div>' +
+      ? '<div class="ft"><img src="' + escapar(capaDe(e)) + '" alt="" loading="lazy" decoding="async">' +
+          '<span class="dt">' + Number(d) + ' ' + MESES_CURTOS[Number(m) - 1] + '</span>'
+      : '<div class="ft sem"><span class="sem-dia">' + Number(d) + '</span>' +
+          '<span class="sem-mes">' + MESES[Number(m) - 1] + '</span>' +
+          '<span class="sem-cidade">' + escapar(e.cidade) + '</span>';
+    return '<li class="ult"><a href="' + (e.fotos && e.fotos.length ? linkFotosEvento(e) : 'timeline.html') +
+             '" style="text-decoration:none;color:inherit">' + ft + '</div>' +
              '<div class="tx"><b>' + escapar(e.evento) + '</b>' +
              '<span>' + escapar(e.sede || e.cidade) + ' · ' + escapar(e.cidade) + '/' + uf(e) + '</span></div>' +
            '</a></li>';
   }).join('') + '</ul>';
 
-montarRodape(document.querySelector('[data-rodape]'));
+montarRodape(document.querySelector('[data-rodape]'), true);
 
 /* O contador da abertura dispara ao entrar em cena. */
 new IntersectionObserver((ent, obs) => {
@@ -337,6 +367,7 @@ new IntersectionObserver((ent, obs) => {
 
 revelar('[data-indicador],[data-cartao]');
 </script>
-<script src="mapa.js?v=2026-09-25f"></script>
+<script src="cartografia.js?v=2026-11-28b"></script>
+<script src="mapa.js?v=2026-11-28b"></script>
 </body>
 </html>
